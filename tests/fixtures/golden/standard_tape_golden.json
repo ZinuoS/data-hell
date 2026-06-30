@@ -1,0 +1,66 @@
+{
+  "source": "standard_tape.csv",
+  "mappings": {
+    "CUSIP": {
+      "canonical_field": "cusip",
+      "method": "combined_hungarian",
+      "tier": "HIGH"
+    },
+    "Currency": {
+      "canonical_field": "currency",
+      "method": "combined_hungarian",
+      "tier": "HIGH"
+    },
+    "Floor (bps)": {
+      "canonical_field": "floor_bps",
+      "method": "combined_hungarian",
+      "tier": "HIGH"
+    },
+    "Issuer": {
+      "canonical_field": "issuer_name",
+      "method": "combined_hungarian",
+      "tier": "HIGH"
+    },
+    "Maturity": {
+      "canonical_field": "maturity_date",
+      "method": "combined_hungarian",
+      "tier": "HIGH"
+    },
+    "Moody's": {
+      "canonical_field": "moodys_rating",
+      "method": "combined_hungarian",
+      "tier": "MEDIUM"
+    },
+    "Par ($)": {
+      "canonical_field": "par_amount",
+      "method": "combined_hungarian",
+      "tier": "MEDIUM"
+    },
+    "Price": {
+      "canonical_field": "price",
+      "method": "combined_hungarian",
+      "tier": "HIGH"
+    },
+    "S&P": {
+      "canonical_field": "sp_rating",
+      "method": "combined_hungarian",
+      "tier": "HIGH"
+    },
+    "Spread (bps)": {
+      "canonical_field": "spread_bps",
+      "method": "combined_hungarian",
+      "tier": "HIGH"
+    }
+  },
+  "canonical_columns": [
+    "issuer_name",
+    "cusip",
+    "spread_bps",
+    "floor_bps",
+    "price",
+    "maturity_date",
+    "sp_rating",
+    "currency"
+  ],
+  "row_count": 5
+}

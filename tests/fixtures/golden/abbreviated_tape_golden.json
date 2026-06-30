@@ -1,0 +1,55 @@
+{
+  "source": "abbreviated_tape.csv",
+  "mappings": {
+    "Ccy": {
+      "canonical_field": "currency",
+      "method": "learned_header",
+      "tier": "HIGH"
+    },
+    "Cpn Sprd": {
+      "canonical_field": "spread_bps",
+      "method": "combined_hungarian",
+      "tier": "MEDIUM"
+    },
+    "Issuer": {
+      "canonical_field": "issuer_name",
+      "method": "learned_header",
+      "tier": "HIGH"
+    },
+    "LX ID": {
+      "canonical_field": "loanx_id",
+      "method": "combined_hungarian",
+      "tier": "HIGH"
+    },
+    "Mat Dt": {
+      "canonical_field": "maturity_date",
+      "method": "combined_hungarian",
+      "tier": "HIGH"
+    },
+    "Mdy Rtg": {
+      "canonical_field": "moodys_rating",
+      "method": "combined_hungarian",
+      "tier": "HIGH"
+    },
+    "Par Amt": {
+      "canonical_field": "par_amount",
+      "method": "combined_hungarian",
+      "tier": "HIGH"
+    },
+    "Px": {
+      "canonical_field": "price",
+      "method": "learned_header",
+      "tier": "HIGH"
+    }
+  },
+  "canonical_columns": [
+    "issuer_name",
+    "loanx_id",
+    "par_amount",
+    "price",
+    "maturity_date",
+    "moodys_rating",
+    "currency"
+  ],
+  "row_count": 3
+}

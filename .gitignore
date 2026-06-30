@@ -1,0 +1,18 @@
+# Generated pipeline outputs
+tests/fixtures/audit_logs/
+tests/fixtures/output/
+tests/fixtures/test_learned_store.json
+output/
+audit_logs/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# macOS
+.DS_Store

@@ -1,0 +1,52 @@
+# moodys_industry_taxonomy.yaml
+#
+# TODO: Replace the placeholder list below with the current official Moody's
+#       35-category CLO industry taxonomy used by your rating agency.
+#       The categories here are STUBS only — they will pass schema-load
+#       validation but vocabulary checks against this file will be incomplete
+#       until you paste in the verified current list.
+#
+#       The authoritative source is the Moody's CLO methodology document
+#       (typically titled "Moody's Approach to Rating CLOs").
+#       Cross-reference against the version your agency is currently running.
+#
+# Format: flat list of strings, each the exact canonical category name.
+# Matching in validate.py is case-insensitive.
+
+# ── PLACEHOLDER — FILL IN THE 35 OFFICIAL CATEGORIES ─────────────────────────
+categories:
+  - "Aerospace & Defense"
+  - "Automotive"
+  - "Banking, Finance, Insurance & Real Estate"
+  - "Beverage, Food & Tobacco"
+  - "Capital Equipment"
+  - "Chemicals, Plastics & Rubber"
+  - "Construction & Building"
+  - "Consumer goods: Durable"
+  - "Consumer goods: Non-durable"
+  - "Containers, Packaging & Glass"
+  - "Energy: Electricity"
+  - "Energy: Oil & Gas"
+  - "Environmental Industries"
+  - "Forest Products & Paper"
+  - "Healthcare & Pharmaceuticals"
+  - "High Tech Industries"
+  - "Hotel, Gaming & Leisure"
+  - "Media: Advertising, Printing & Publishing"
+  - "Media: Broadcasting & Subscription"
+  - "Media: Diversified & Production"
+  - "Metals & Mining"
+  - "Retail"
+  - "Services: Business"
+  - "Services: Consumer"
+  - "Sovereign & Public Finance"
+  - "Telecommunications"
+  - "Transportation: Cargo"
+  - "Transportation: Consumer"
+  - "Utilities: Electric"
+  - "Utilities: Oil & Gas"
+  - "Utilities: Water"
+  - "Wholesale"
+  # TODO: verify remaining categories — Moody's taxonomy has 35 total.
+  # The above list may be incomplete or use slightly different naming.
+  # Paste the exact strings from your agency's current methodology document.

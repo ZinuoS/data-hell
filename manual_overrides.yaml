@@ -1,0 +1,21 @@
+# manual_overrides.yaml — hand-entered header -> canonical field mappings.
+# HIGHEST PRIORITY in the resolution cascade.
+# The pipeline NEVER writes to this file. Only humans do.
+#
+# Format:
+#   normalized_header: canonical_field
+#
+# "normalized_header" is the header AFTER the pipeline's own normalization
+# (lowercase, stripped punctuation, collapsed whitespace, abbreviations expanded).
+# You can look up the normalized form in the CLI output's "normalized" column.
+#
+# Leave a comment explaining why the override exists (helps future auditors).
+#
+# Examples:
+#   coupon spread: spread_bps        # manager A uses "Coupon Spread" for the spread-over-SOFR
+#   spread (bps): spread_bps
+#   all in rate: all_in_rate_bps     # not a spread — includes the index flat rate
+#   facility id: loan_id             # their internal join key
+#   borrower: obligor_name
+
+overrides: {}

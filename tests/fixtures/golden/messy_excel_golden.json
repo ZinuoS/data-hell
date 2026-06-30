@@ -1,0 +1,42 @@
+{
+  "source": "messy_excel.xlsx",
+  "mappings": {
+    "Issuer Name": {
+      "canonical_field": "issuer_name",
+      "method": "combined_hungarian",
+      "tier": "HIGH"
+    },
+    "LoanX ID": {
+      "canonical_field": "loanx_id",
+      "method": "learned_header",
+      "tier": "HIGH"
+    },
+    "Maturity Date": {
+      "canonical_field": "maturity_date",
+      "method": "learned_header",
+      "tier": "HIGH"
+    },
+    "Par Amount": {
+      "canonical_field": "par_amount",
+      "method": "learned_header",
+      "tier": "HIGH"
+    },
+    "Rating (S&P)": {
+      "canonical_field": "sp_rating",
+      "method": "combined_hungarian",
+      "tier": "MEDIUM"
+    },
+    "Spread Over SOFR (bps)": {
+      "canonical_field": "spread_bps",
+      "method": "combined_hungarian",
+      "tier": "MEDIUM"
+    }
+  },
+  "canonical_columns": [
+    "issuer_name",
+    "loanx_id",
+    "par_amount",
+    "maturity_date"
+  ],
+  "row_count": 3
+}

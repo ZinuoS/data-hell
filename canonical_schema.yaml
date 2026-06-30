@@ -1,0 +1,154 @@
+# canonical_schema.yaml
+# The fixed target schema for the loan-tape normalizer AND the data contract
+# the MVOC calc consumes. Edit only to add/change a field. Verify the field
+# list against what the MVOC calc actually requires before building.
+
+fields:
+  - name: issuer_name
+    dtype: str
+    unit: null
+    description: "Borrower / obligor legal name"
+    examples: ["Acme Corp", "Bausch Health Companies"]
+    is_identifier: false
+    # high-cardinality free text — fingerprint by cardinality_ratio near 1.0
+    fingerprint_hint: high_cardinality_text
+
+  - name: cusip
+    dtype: str
+    unit: null
+    description: "9-character CUSIP identifier (8 + check digit)"
+    examples: ["037833100", "459200101"]
+    regex: '^[0-9A-Z]{8}[0-9]$'
+    is_identifier: true
+    must_be_unique: true
+
+  - name: isin
+    dtype: str
+    unit: null
+    description: "12-character ISIN (2-letter country + 9 alphanumeric + check digit)"
+    examples: ["US0378331005", "GB0002634946"]
+    regex: '^[A-Z]{2}[0-9A-Z]{9}[0-9]$'
+    is_identifier: true
+    must_be_unique: true
+
+  - name: loanx_id
+    dtype: str
+    unit: null
+    description: "LoanX LIN — primary identifier for syndicated loans"
+    examples: ["LX123456", "BL987654"]
+    regex: '^[A-Z]{2}[0-9]{6,8}$'
+    is_identifier: true
+    must_be_unique: true
+
+  - name: par_amount
+    dtype: float
+    unit: USD
+    description: "Par / face / principal balance held. Sums to the deal collateral total."
+    examples: ["1000000", "2500000.00"]
+    value_range: [0, 1000000000]
+    sums_to_total: true
+    fingerprint_hint: large_positive_often_round
+
+  - name: spread_bps
+    dtype: float
+    unit: bps
+    description: "Coupon spread / margin over the floating base rate, in basis points"
+    examples: ["350", "275", "425"]
+    value_range: [0, 1500]
+    # unit ambiguity is a signal: integer 0-1500 => bps; decimal 0-15 => percent, convert
+    fingerprint_hint: bounded_integer_bps
+
+  - name: base_rate_index
+    dtype: str
+    unit: null
+    description: "Floating-rate reference index"
+    examples: ["SOFR", "LIBOR", "TermSOFR", "EURIBOR"]
+    vocabulary: ["SOFR", "TERMSOFR", "LIBOR", "EURIBOR", "SONIA", "PRIME"]
+
+  - name: coupon_rate
+    dtype: float
+    unit: percent
+    description: "All-in current coupon (base + spread), in percent. Distinct from spread_bps."
+    examples: ["8.25", "7.90"]
+    value_range: [0, 25]
+    fingerprint_hint: bounded_decimal_percent
+
+  - name: floor_bps
+    dtype: float
+    unit: bps
+    description: "Base-rate floor, in basis points. Distinct from spread."
+    examples: ["50", "100", "0"]
+    value_range: [0, 300]
+
+  - name: price
+    dtype: float
+    unit: price_pct
+    description: "Market price as percent of par (par = 100)"
+    examples: ["99.5", "100.25", "96.75"]
+    value_range: [0, 105]
+    fingerprint_hint: clustered_near_100
+
+  - name: maturity_date
+    dtype: date
+    unit: null
+    description: "Stated final maturity. ISO 8601 on output."
+    examples: ["2029-06-15", "2031-12-31"]
+    fingerprint_hint: future_dates
+
+  - name: moodys_rating
+    dtype: str
+    unit: null
+    description: "Moody's rating, mapped to canonical Moody's scale"
+    examples: ["B2", "Ba3", "Caa1"]
+    vocabulary: ["Aaa","Aa1","Aa2","Aa3","A1","A2","A3","Baa1","Baa2","Baa3",
+                 "Ba1","Ba2","Ba3","B1","B2","B3","Caa1","Caa2","Caa3","Ca","C"]
+
+  - name: sp_rating
+    dtype: str
+    unit: null
+    description: "S&P rating, mapped to canonical S&P scale"
+    examples: ["B", "BB-", "CCC+"]
+    vocabulary: ["AAA","AA+","AA","AA-","A+","A","A-","BBB+","BBB","BBB-",
+                 "BB+","BB","BB-","B+","B","B-","CCC+","CCC","CCC-","CC","C","D"]
+
+  - name: moodys_industry
+    dtype: str
+    unit: null
+    description: "Moody's 35-category industry taxonomy — drives diversity-score correlation buckets"
+    examples: ["Healthcare & Pharmaceuticals", "High Tech Industries", "Banking, Finance, Insurance & Real Estate"]
+    # full controlled vocabulary — verify against the current Moody's taxonomy version your agency runs
+    vocabulary_ref: moodys_industry_taxonomy   # define in a referenced file, see prompt
+
+  - name: currency
+    dtype: str
+    unit: null
+    description: "ISO 4217 currency code"
+    examples: ["USD", "EUR", "GBP"]
+    vocabulary: ["USD","EUR","GBP","CAD","AUD","CHF","JPY"]
+
+  - name: country
+    dtype: str
+    unit: null
+    description: "ISO 3166 country of the obligor"
+    examples: ["US", "GB", "DE"]
+
+  - name: lien_type
+    dtype: str
+    unit: null
+    description: "Lien priority"
+    examples: ["First Lien", "Second Lien", "Unsecured"]
+    vocabulary: ["FIRST LIEN", "SECOND LIEN", "UNSECURED", "MEZZANINE"]
+
+# cross-field mappings the normalizer must apply on output
+mappings:
+  sp_to_moodys: true       # build the S&P<->Moody's notch crosswalk
+  rating_to_factor: true   # optional: map Moody's rating -> WARF rating factor
+
+# validation rules (validate.py enforces; failures route to review queue)
+validation:
+  - "exactly one identifier field must be present and populated"
+  - "par_amount must sum to stated deal total within tolerance"
+  - "price within [0, 105]"
+  - "maturity_date must be in the future relative to file-as-of date"
+  - "ratings must be in their respective vocabularies after mapping"
+  - "identifiers must be unique"
